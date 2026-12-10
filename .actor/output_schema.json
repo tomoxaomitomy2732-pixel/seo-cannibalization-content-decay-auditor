@@ -1,0 +1,26 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "SEO Cannibalization & Content Decay Auditor Output",
+    "properties": {
+        "visualReport": {
+            "type": "string",
+            "title": "Visual Content Audit Dashboard (Interactive HTML / Print PDF)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/CONTENT_AUDIT_REPORT.html"
+        },
+        "dataset": {
+            "type": "string",
+            "title": "Structured JSON Dataset",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "reportJson": {
+            "type": "string",
+            "title": "Full Site Audit Report (JSON)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/CONTENT_AUDIT_REPORT.json"
+        },
+        "markdownBrief": {
+            "type": "string",
+            "title": "Actionable Pruning & Refresh Plan (Markdown)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/CONTENT_AUDIT_BRIEF.md"
+        }
+    }
+}

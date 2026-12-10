@@ -1,0 +1,79 @@
+{
+    "title": "SEO Keyword Cannibalization & Content Decay Auditor Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "sitemapUrl": {
+            "title": "XML Sitemap URL (Optional)",
+            "type": "string",
+            "description": "Site XML sitemap or sitemap index URL (supports .xml and .xml.gz) to automatically discover pages for auditing. Provide either sitemapUrl or urls (or both).",
+            "editor": "textfield",
+            "prefill": "https://yoast.com/post-sitemap.xml"
+        },
+        "urls": {
+            "title": "Explicit Page URLs (Optional)",
+            "type": "array",
+            "description": "Explicit list of 2 to 100 URLs from the same site to audit for keyword cannibalization and content decay.",
+            "editor": "stringList",
+            "maxItems": 100
+        },
+        "includePathPrefix": {
+            "title": "URL Path Prefix Filter (Optional)",
+            "type": "string",
+            "description": "Only audit URLs whose path starts with this prefix (e.g., '/blog/' or '/learn/'). Useful when auditing a large sitemap.",
+            "editor": "textfield"
+        },
+        "maxPages": {
+            "title": "Max Pages to Audit",
+            "type": "integer",
+            "description": "Maximum number of pages to fetch and analyze (caps compute and PPE cost).",
+            "default": 15,
+            "minimum": 2,
+            "maximum": 100
+        },
+        "cannibalizationThreshold": {
+            "title": "Cannibalization Similarity Threshold (0.15 - 0.85)",
+            "type": "number",
+            "description": "Weighted similarity score (0.0 to 1.0) above which two pages are flagged as cannibalizing each other.",
+            "default": 0.28,
+            "minimum": 0.15,
+            "maximum": 0.85
+        },
+        "thinContentWordThreshold": {
+            "title": "Thin Content Word Threshold",
+            "type": "integer",
+            "description": "Pages below this word count are flagged as thin content in decay & pruning scoring.",
+            "default": 450,
+            "minimum": 100,
+            "maximum": 2000
+        },
+        "includePageDetails": {
+            "title": "Include Individual Page Audit Rows in Dataset",
+            "type": "boolean",
+            "description": "Push per-page audit records (action recommendation, decay score, stale years, top terms) alongside the main site summary.",
+            "default": true
+        },
+        "includeMarkdownBrief": {
+            "title": "Generate Markdown Action Plan",
+            "type": "boolean",
+            "description": "Save a clean Markdown content audit & pruning plan to Key-Value Store (CONTENT_AUDIT_BRIEF.md).",
+            "default": true
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrent Requests",
+            "type": "integer",
+            "description": "Maximum number of concurrent HTTP requests.",
+            "default": 6,
+            "minimum": 1,
+            "maximum": 15
+        },
+        "timeoutSeconds": {
+            "title": "Request Timeout (Seconds)",
+            "type": "integer",
+            "description": "Per-URL HTTP timeout in seconds.",
+            "default": 20,
+            "minimum": 5,
+            "maximum": 60
+        }
+    }
+}

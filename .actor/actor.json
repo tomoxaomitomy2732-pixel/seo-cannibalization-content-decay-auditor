@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "seo-cannibalization-content-decay-auditor",
+    "title": "SEO Keyword Cannibalization & Content Decay Auditor",
+    "description": "Fast async SEO site content audit Actor. Crawls your XML sitemap or URL list to detect keyword cannibalization pairs (TF-IDF + heading overlap), content decay, outdated year tags, thin pages, and generates a prioritized KEEP/REFRESH/MERGE/PRUNE action plan with an interactive HTML/PDF dashboard. Ideal for SEO teams, n8n/Make, and MCP AI Agents.",
+    "version": "0.1",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

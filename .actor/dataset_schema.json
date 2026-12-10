@@ -1,0 +1,42 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "recordType",
+                    "recommendedAction",
+                    "url",
+                    "title",
+                    "wordCount",
+                    "decayScore",
+                    "cannibalizationRisk",
+                    "staleYearsFound",
+                    "lastFreshnessDate",
+                    "internalLinkCount",
+                    "schemaCount",
+                    "actionReasons"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "recordType": { "label": "Type", "format": "text" },
+                    "recommendedAction": { "label": "Action", "format": "text" },
+                    "url": { "label": "URL", "format": "link" },
+                    "title": { "label": "Title", "format": "text" },
+                    "wordCount": { "label": "Words", "format": "number" },
+                    "decayScore": { "label": "Decay Score", "format": "number" },
+                    "cannibalizationRisk": { "label": "Cannibalization", "format": "text" },
+                    "staleYearsFound": { "label": "Stale Years", "format": "array" },
+                    "lastFreshnessDate": { "label": "Last Updated", "format": "text" },
+                    "internalLinkCount": { "label": "Int. Links", "format": "number" },
+                    "schemaCount": { "label": "Schemas", "format": "number" },
+                    "actionReasons": { "label": "Reasons", "format": "array" }
+                }
+            }
+        }
+    }
+}

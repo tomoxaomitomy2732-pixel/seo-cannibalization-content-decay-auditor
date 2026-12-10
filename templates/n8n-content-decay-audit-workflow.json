@@ -1,0 +1,67 @@
+{
+  "name": "Monthly SEO Keyword Cannibalization & Content Decay Audit (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "monthsInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-1",
+      "name": "Monthly Audit Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shui000~seo-cannibalization-content-decay-auditor/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"sitemapUrl\": \"https://yourdomain.com/sitemap.xml\",\n  \"includePathPrefix\": \"/blog/\",\n  \"maxPages\": 40,\n  \"cannibalizationThreshold\": 0.42,\n  \"includePageDetails\": false,\n  \"includeMarkdownBrief\": true\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "http-apify-2",
+      "name": "Run Cannibalization & Decay Auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const report = Array.isArray($json) ? $json[0] : $json;\nconst pairs = (report.cannibalizationPairs || []).slice(0, 5)\n  .map(p => `- [${p.severity.toUpperCase()} ${Math.round(p.similarityScore*100)}%] ${p.secondaryUrl} -> ${p.primaryUrl} (${p.recommendedResolution})`);\n\nconst digest = [\n  `Monthly SEO Content Audit Summary`,\n  `Pages audited: ${report.auditedPages}`,\n  `Actions: KEEP=${report.keepCount} | REFRESH=${report.refreshCount} | MERGE=${report.mergeCount} | PRUNE=${report.pruneCount}`,\n  `Cannibalization conflicts: ${report.cannibalizationPairsCount} | Stale-year pages: ${report.staleYearPagesCount}`,\n  pairs.length ? `\\nTop Cannibalization Pairs:\\n${pairs.join('\\n')}` : '',\n  `\\nFull Markdown Brief:\\n${report.markdownBrief || ''}`\n].join('\\n');\n\nreturn [{ json: { digest, report } }];"
+      },
+      "id": "code-digest-3",
+      "name": "Format Slack / Email Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "Monthly Audit Schedule": {
+      "main": [[{ "node": "Run Cannibalization & Decay Auditor", "type": "main", "index": 0 }]]
+    },
+    "Run Cannibalization & Decay Auditor": {
+      "main": [[{ "node": "Format Slack / Email Digest", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

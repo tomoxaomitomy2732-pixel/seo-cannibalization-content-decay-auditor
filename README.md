@@ -51,7 +51,9 @@ Provide a `sitemapUrl` (with optional `includePathPrefix` such as `"/blog/"`) or
 ## Use with n8n, MCP, and Our Companion SEO Actor
 
 - **Scheduled Monthly Audits in n8n**: Import `templates/n8n-content-decay-audit-workflow.json` to scan your `/blog/` sitemap automatically every month and send a cannibalization & decay digest to Slack or email.
-- **Pair with Our Competitor Content Gap Actor**: Once this Actor flags your highest-priority `REFRESH` pages, feed them into **[Competitor Content Gap, GEO & Link Structure Analyzer](https://apify.com/shui000/seo-geo-content-gap-analyzer)** to benchmark against current SERP winners and generate updated H2 outlines, Schema.org markup, and AI Search (GEO) upgrades.
+- **Pair with Our Full 3-Actor SEO/GEO Suite**:
+  - Feed your highest-priority `REFRESH` pages into **[Competitor Content Gap, GEO & Link Structure Analyzer](https://apify.com/shui000/seo-geo-content-gap-analyzer)** to benchmark against current SERP winners and generate updated H2 outlines, Schema.org markup, and AI Search (GEO) upgrades.
+  - Planning new scalable page hubs? Run **[Competitor Programmatic SEO (pSEO) Architecture Template Mapper](https://apify.com/shui000/seo-pseo-architecture-template-mapper)** to reverse-engineer competitor sitemap URL patterns, Title/H1 formulas, and unexploited pSEO archetypes.
 
 ---
 

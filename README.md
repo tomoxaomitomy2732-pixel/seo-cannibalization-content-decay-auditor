@@ -1,63 +1,46 @@
-# SEO Keyword Cannibalization & Content Decay Auditor
+# SEO Keyword Cannibalization & Content Refresh Audit
 
-**Find internal pages competing against each other, spot outdated/decaying content, and get an automated `KEEP / REFRESH / MERGE / PRUNE` action plan — in seconds, with zero browser overhead.**
+**Which articles should you review first?** Start with a sitemap or a list of URLs. Compare titles, headings and article text to find overlapping pages. Export a ranked editing queue with reasons for each recommendation.
 
-Built for **SEO teams, content managers, n8n/Make monthly audit automations, and AI Agents (MCP-ready)**. Point it at your **XML Sitemap** (supports `.xml`, `.xml.gz`, and sitemap indexes) or an explicit list of **2–100 URLs** to receive an interactive **Visual HTML/PDF Dashboard**, a structured **JSON Dataset**, and an executive **Markdown Pruning Plan**.
+[Run on Apify](https://apify.com/shui000/seo-cannibalization-content-decay-auditor) · [View sample output](https://github.com/tomoxaomitomy2732-pixel/actor-examples/blob/main/content_audit-result.json) · [Copy sample input](https://github.com/tomoxaomitomy2732-pixel/actor-examples/blob/main/content_audit-input.json)
 
-![SEO Keyword Cannibalization & Content Decay Dashboard Preview](https://raw.githubusercontent.com/tomoxaomitomy2732-pixel/seo-cannibalization-content-decay-auditor/main/assets/report-preview.png)
+## What a saved run found
 
----
+In a saved audit of **15 Yoast pages**, the tool flagged 3 pairs for possible overlap and suggested refreshing 14 pages. It recommended zero merges. Two articles can share vocabulary while answering different questions.
 
-## What This Actor Audits Automatically
+![Example dashboard for SEO Keyword Cannibalization & Content Refresh Audit](https://raw.githubusercontent.com/tomoxaomitomy2732-pixel/seo-cannibalization-content-decay-auditor/main/assets/report-preview.png)
 
-1. **Keyword Cannibalization Detection (Pure-Python TF-IDF + Heading Overlap)**
-   - Compares every pair of audited pages using a weighted score: **40% Title/H1 overlap** (with automatic brand-suffix stripping like `" | Brand"`), **40% TF-IDF body cosine similarity**, and **20% top-keyword Jaccard overlap**.
-   - Automatically picks the stronger **Primary (Keep)** URL vs weaker **Secondary (Act)** URL and recommends `merge_and_301`, `differentiate_intent`, or `canonicalize`.
-2. **Content Decay & Outdated Year Scoring (0–100)**
-   - Extracts freshness dates from JSON-LD (`dateModified`, `datePublished`), HTML `<meta>`/`<time>` tags, and XML Sitemap `<lastmod>`.
-   - Flags pages carrying **outdated year labels** in Titles, H1s, or H2s (e.g., `"Best Tools 2022"`), thin word counts, missing Schema.org JSON-LD, missing meta descriptions, and weak internal linking.
-3. **Automated `KEEP / REFRESH / MERGE / PRUNE` Action Matrix**
-   - Every audited page receives a concrete action label and prioritized diagnostic reasons — ready to drop straight into Airtable, Google Sheets, Notion, or Jira.
-4. **Fast, Lightweight & Transparent Pricing**
-   - Pure async HTTP + `lxml` + zero-bloat Python TF-IDF (no headless Chrome overhead). Audits 25–50 pages in seconds for pennies of compute.
+## Try the example
 
----
+1. In Apify, open **Input** and switch to JSON. Paste the example below.
+2. Check the pricing and set a spending limit before starting. Live results depend on which public pages respond.
+3. Open the page rows in the dataset. Filter on `recommendedAction` and read `actionReasons`. Compare the search intent of each flagged pair before deciding whether to update or combine the pages.
 
-## Input Example
-
-Provide a `sitemapUrl` (with optional `includePathPrefix` such as `"/blog/"`) or an explicit list of `urls`:
+**Example cost** — 15 audited pages × $0.004 + 1 report × $0.03 = **$0.09**. This assumes the listed events complete. See the Pricing tab for current rates.
 
 ```json
 {
   "sitemapUrl": "https://yoast.com/post-sitemap.xml",
   "maxPages": 15,
-  "cannibalizationThreshold": 0.28,
-  "thinContentWordThreshold": 450,
-  "includePageDetails": true,
-  "includeMarkdownBrief": true
+  "includePageDetails": true
 }
 ```
 
----
+## Read the output
 
-## Output Formats
+| File or view | When to use it |
+| --- | --- |
+| `CONTENT_AUDIT_REPORT.html` | Review the dashboard or print it to PDF. |
+| `CONTENT_AUDIT_BRIEF.md` | Share the findings with an editor when brief generation is enabled. |
+| `CONTENT_AUDIT_REPORT.json` | Inspect the full structured report. |
+| Dataset | Export rows to CSV or JSON for further analysis. |
 
-1. **`CONTENT_AUDIT_REPORT.html` (Visual Dashboard / Print PDF)**: Self-contained HTML report with inline SVG Health Ring, `KEEP / REFRESH / MERGE / PRUNE` chart, Cannibalization Pairs table, and Full Decay Matrix.
-2. **Default Dataset (JSON / CSV / Excel)**: Top-level site summary record + per-page audit rows with `recommendedAction`, `decayScore`, `cannibalizationRisk`, `staleYearsFound`, and `actionReasons`.
-3. **`CONTENT_AUDIT_BRIEF.md` & `CONTENT_AUDIT_REPORT.json`**: Ready for Slack digests, Notion docs, n8n workflows, and MCP AI Agents.
+## Scope and limits
 
----
+Use an XML sitemap or 2–100 explicit URLs. The overlap score combines title and H1 similarity, TF-IDF body similarity and keyword overlap. Decay signals include dates and content length. Verify actual traffic trends and search queries before merging, redirecting or pruning pages. The Actor does not modify your site.
 
-## Use with n8n, MCP, and Our Companion SEO Actor
+The Actor reads public HTML. JavaScript-only content and blocked pages can leave gaps. Inspect failures before acting on the results.
 
-- **Scheduled Monthly Audits in n8n**: Import `templates/n8n-content-decay-audit-workflow.json` to scan your `/blog/` sitemap automatically every month and send a cannibalization & decay digest to Slack or email.
-- **Pair with Our Full 3-Actor SEO/GEO Suite**:
-  - Feed your highest-priority `REFRESH` pages into **[Competitor Content Gap, GEO & Link Structure Analyzer](https://apify.com/shui000/seo-geo-content-gap-analyzer)** to benchmark against current SERP winners and generate updated H2 outlines, Schema.org markup, and AI Search (GEO) upgrades.
-  - Planning new scalable page hubs? Run **[Competitor Programmatic SEO (pSEO) Architecture Template Mapper](https://apify.com/shui000/seo-pseo-architecture-template-mapper)** to reverse-engineer competitor sitemap URL patterns, Title/H1 formulas, and unexploited pSEO archetypes.
+## Automate the next step
 
----
-
-## Transparent Pay-Per-Event Pricing
-
-- **`page-audited`** (Primary): Charged once per successfully fetched & audited page (unreachable URLs are never charged).
-- **`audit-report-generated`**: Charged once per completed site cannibalization & decay report (JSON + Markdown + Visual HTML Dashboard).
+For n8n, review the [example workflow](https://github.com/tomoxaomitomy2732-pixel/seo-cannibalization-content-decay-auditor/tree/main/templates) and add your own credentials before use. Start with a manual run. The [example library](https://github.com/tomoxaomitomy2732-pixel/actor-examples) also includes offline previews for job monitoring, Shopify alerts and company research.
